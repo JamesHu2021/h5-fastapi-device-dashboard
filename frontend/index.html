@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Management Dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">H5 + PYTHON API SAMPLE</p>
+          <h1>Device Management Dashboard</h1>
+          <p class="subtitle">
+            A compact device management sample with H5 frontend and FastAPI backend integration.
+          </p>
+          <div id="apiStatus" class="api-status">Backend API: Checking...</div>
+        </div>
+        <button id="refreshButton" class="secondary-button">Refresh Data</button>
+      </header>
+
+      <section id="globalMessage" class="message hidden"></section>
+
+      <section class="card-section">
+        <div class="section-heading">
+          <h2>Device Summary</h2>
+        </div>
+        <div id="summaryCards" class="summary-grid"></div>
+      </section>
+
+      <section class="card-section">
+        <div class="section-heading">
+          <h2>Device List</h2>
+          <div class="device-controls">
+            <div class="filter-group">
+              <label for="deviceSearch">Search</label>
+              <input
+                id="deviceSearch"
+                type="text"
+                placeholder="Search devices"
+              />
+            </div>
+            <div class="filter-group">
+              <label for="statusFilter">Status Filter</label>
+              <select id="statusFilter">
+                <option value="All">All</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Error">Error</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="deviceState" class="inline-state">Loading devices...</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Last Seen</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section">
+        <div class="section-heading">
+          <h2>Task Management</h2>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <div class="field">
+            <label for="deviceName">Device Name</label>
+            <input id="deviceName" name="deviceName" type="text" placeholder="e.g. Temp Sensor A1" required />
+          </div>
+          <div class="field">
+            <label for="taskDescription">Task Description</label>
+            <input
+              id="taskDescription"
+              name="taskDescription"
+              type="text"
+              placeholder="e.g. Check battery level"
+              required
+            />
+          </div>
+          <button type="submit" class="primary-button">Add Task</button>
+        </form>
+        <div id="taskFormError" class="form-error hidden"></div>
+
+        <div id="taskState" class="inline-state">Loading tasks...</div>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
